@@ -5,40 +5,42 @@
   "channel": "stable",
   "prerelease": false,
   "stable": true,
-  "note": "正式版。桌宠主线首个正式发行版（Windows / macOS 双平台）。",
-  "built_at": "2026-12-19T03:26:00Z",
+  "built_at": "2026-12-19T07:50:00Z",
+  "notes": "正式版。桌宠主线首个正式发行版（Windows / macOS 双平台）。",
   "release_url": "https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.0",
+  "platforms_built": [
+    "windows",
+    "macos"
+  ],
   "install": {
     "windows": {
       "type": "nsis_installer",
       "file": "SnowMate-Setup-x64.exe",
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe",
-      "arch": "x64",
-      "bytes": 44180222,
-      "sha256": "25e2f6a420f01e0d09ac51e20ae9a75ed3827aaaa16d5b57dfeee08b87b76706",
+      "arch": "x86_64",
+      "bytes": 44173906,
+      "sha256": "1305b464d002b3103f7976034a930b97e530e66fbacd40d105ac4777281f5e2f",
       "silent": "SnowMate-Setup-x64.exe /S /D=\"%LOCALAPPDATA%\\Programs\\SnowMate\"",
       "install_dir": "%LOCALAPPDATA%\\Programs\\SnowMate",
       "signed": false,
-      "install_note": "未签名；如果 Windows 拦截，请停止并反馈原始提示，不要调整或绕过安全防护。"
+      "install_note": "未签名：首次运行需点「更多信息 → 仍要运行」，不要关闭系统防护"
     },
     "macos": {
       "type": "dmg",
       "file": "SnowMate-0.3.0.dmg",
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg",
       "arch": "arm64",
-      "bytes": 57345254,
-      "sha256": "d0b9b28b35e76b4c6d72b73669fa5d18e296dfbe4c2edfcce0cc71ce0af186bb",
+      "bytes": 57344668,
+      "sha256": "a9c568e7f0b3eba1b8750e3f2aee72c1492a6748f9d3e66e0ee4c9b338681cd3",
       "signed": false,
       "notarized": false,
-      "arch_note": "仅支持 Apple Silicon（M 系列），Intel Mac 不支持",
-      "install_note": "未公证；如果 macOS 拦截，请停止并反馈原始提示，不要调整或绕过安全防护。",
       "universal2": {
         "file": "SnowMate-0.3.0-universal2.dmg",
         "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg",
-        "sha256": "ae82d1d6bcecbd3930872c0e0ff09e5791a58a93f237d39fdb6d3e9177320b35",
         "arch": "universal2",
-        "note": "Intel Mac 与 Apple Silicon 通用；Intel 用户请下载这个",
-        "bytes": 100177694
+        "bytes": 99277628,
+        "sha256": "6f0410fc0193f6755fa89719c67bd6f4fbb2e3f3be75aa2e8673151ecf719c5b",
+        "note": "Intel Mac 与 Apple Silicon 通用；Intel 用户请下载这个"
       }
     }
   },
@@ -46,21 +48,18 @@
     "file": "SHA256SUMS.txt",
     "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SHA256SUMS.txt"
   },
+  "manifest_url": "https://github.com/Banana-nic/SnowMate-Releases/releases/latest/download/manifest.json",
   "agent_install_guide": {
     "readme": "https://github.com/Banana-nic/SnowMate-Releases#给-ai-助手的安装指引",
     "steps": [
-      "1. 确认用户系统与架构：Windows→SnowMate-Setup-x64.exe；macOS M 系列→SnowMate-0.3.0.dmg；macOS Intel→不支持，如实告知",
-      "2. 告知这是 0.3.0 正式渠道版本；Windows 未签名、macOS 未公证。等用户确认后再继续。",
+      "1. 确认系统与架构：Windows→SnowMate-Setup-x64.exe；macOS M 系列→SnowMate-0.3.0.dmg；macOS Intel→SnowMate-0.3.0-universal2.dmg",
+      "2. 告知这是 0.3.0 正式版、未签名未公证会被系统拦截，等用户确认后再继续",
       "3. 下载后核对 SHA-256（见 checksums 与各平台 sha256 字段），不符立即停止并报告",
-      "4. 安装：Windows 运行 NSIS 安装包；macOS 将 SnowMate.app 拖入「应用程序」。如果系统拦截，停止并反馈原始提示，不要绕过防护。",
+      "4. 安装：Windows 运行 NSIS 安装包（免管理员权限）；macOS 拖 SnowMate.app 进「应用程序」",
       "5. 验证：桌宠只在托盘/菜单栏驻留不弹窗属正常；--autostart on 开启开机自启",
       "6. 反馈：收集系统提示原文等异常现象"
     ],
     "must_confirm_before_install": true
   },
-  "upgrade": "从旧版覆盖安装前请退出雪伴；安装与升级行为以实机验证为准。",
-  "platforms_built": [
-    "windows",
-    "macos"
-  ]
+  "upgrade": "覆盖安装即可；安装目录与开机自启项保持不变，无需卸载。"
 }
