@@ -15,7 +15,7 @@
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe",
       "arch": "x64",
       "bytes": 44165728,
-      "sha256": "0eb579da08a6543fc4544405c60ed357a82bbc7a95cc1473a67b06a6914044f4",
+      "sha256": "260aff39f118cc4fcfc136982624a8ebbb2da543578333be956c08bf04e7c9bf",
       "silent": "SnowMate-Setup-x64.exe /S /D=\"%LOCALAPPDATA%\\Programs\\SnowMate\"",
       "install_dir": "%LOCALAPPDATA%\\Programs\\SnowMate",
       "signed": false,
@@ -27,7 +27,7 @@
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg",
       "arch": "arm64",
       "bytes": 57574400,
-      "sha256": "8b18e0583cc8ffc53543ea51f30aced4efaca523082312e0c423060f9c1d4617",
+      "sha256": "8314998fa48429fb82758949d67caf652b6fed48c1bfd15c9e0db01e1115744b",
       "signed": false,
       "notarized": false,
       "arch_note": "仅支持 Apple Silicon（M 系列），Intel Mac 不支持",
@@ -50,5 +50,9 @@
     ],
     "must_confirm_before_install": true
   },
-  "upgrade": "覆盖安装即可；安装目录与开机自启项保持不变，无需卸载。"
+  "upgrade": "覆盖安装即可；安装目录与开机自启项保持不变，无需卸载。",
+  "platforms_built": [
+    "windows",
+    "macos"
+  ]
 }
