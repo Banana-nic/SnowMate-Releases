@@ -13,11 +13,13 @@
 
 > **这是验收版，不是正式发行版。**用于同事在真实机器上验证安装、开机自启与运行效果。
 > 正式版（`stable` 渠道）尚未发布。
+>
+> **本版含 macOS 置顶修复**：切到其他普通窗口时雪王不再被盖住，点击或拖动雪王不会抢走键盘焦点。
 
 | 平台 | 架构 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|---|
-| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-Setup-x64.exe) | 42.1 MB | `25e2f6a420f01e0d09ac51e20ae9a75ed3827aaaa16d5b57dfeee08b87b76706` |
-| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-0.3.0.dmg) | 53.3 MB | `d083772344628295fad6428852f8b80890260b2f5f49ad43617e4e11ea234c07` |
+| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-Setup-x64.exe) | 42.1 MB | `a37573627eb1e752c5d376867a98bf6e10fb8e318b4e7756a75baa2680986056` |
+| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-0.3.0.dmg) | 55.0 MB | `b134e6766905ead1b986d2255cb35006c1a28922088b780f55610cf0fca93257` |
 
 校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SHA256SUMS.txt)
 
