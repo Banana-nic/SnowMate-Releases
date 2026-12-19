@@ -15,9 +15,9 @@
 
 | 平台 | 架构 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|---|
-| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MiB | `25e2f6a420f01e0d09ac51e20ae9a75ed3827aaaa16d5b57dfeee08b87b76706` |
-| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MiB | `d0b9b28b35e76b4c6d72b73669fa5d18e296dfbe4c2edfcce0cc71ce0af186bb` |
-| macOS | Intel 与 M 系列通用 | [`SnowMate-0.3.0-universal2.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg) | 95.5 MiB | `ae82d1d6bcecbd3930872c0e0ff09e5791a58a93f237d39fdb6d3e9177320b35` |
+| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MiB | `1305b464d002b3103f7976034a930b97e530e66fbacd40d105ac4777281f5e2f` |
+| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MiB | `a9c568e7f0b3eba1b8750e3f2aee72c1492a6748f9d3e66e0ee4c9b338681cd3` |
+| macOS | Intel 与 M 系列通用 | [`SnowMate-0.3.0-universal2.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg) | 94.7 MiB | `6f0410fc0193f6755fa89719c67bd6f4fbb2e3f3be75aa2e8673151ecf719c5b` |
 
 校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SHA256SUMS.txt)
 
@@ -47,7 +47,6 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 
 | 用户系统 | 该下哪个 |
 |---|---|
-| macOS（Intel） | `SnowMate-0.3.0-universal2.dmg`（通用包） |
 
 不确定架构时先查：Windows 用 `systeminfo` 或 PowerShell 的
 `$env:PROCESSOR_ARCHITECTURE`；macOS 用 `uname -m`（`arm64` = M 系列，`x86_64` = Intel，选通用包）。
