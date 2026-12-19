@@ -15,8 +15,8 @@
 
 | 平台 | 架构 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|---|
-| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MB | `260aff39f118cc4fcfc136982624a8ebbb2da543578333be956c08bf04e7c9bf` |
-| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MB | `8314998fa48429fb82758949d67caf652b6fed48c1bfd15c9e0db01e1115744b` |
+| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MiB | `260aff39f118cc4fcfc136982624a8ebbb2da543578333be956c08bf04e7c9bf` |
+| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MiB | `8314998fa48429fb82758949d67caf652b6fed48c1bfd15c9e0db01e1115744b` |
 
 校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SHA256SUMS.txt)
 
@@ -24,8 +24,8 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 
 **本版要点**：雪王形象桌宠（驻留托盘 / 菜单栏，不抢焦点）· 被动监听本机 AI agent 状态
 （不装 hook、不改任何 agent 配置）· 本地离线 token 用量统计 · 番茄钟 / 喝水久坐提醒 / 待办
-· **macOS 置顶修复**（切到其他普通窗口时雪王不再被盖住，点击或拖动不会抢走键盘焦点）
-· 版本更新推送（发现新版弹气泡提醒，点一下程序自动下载、校验、安装、重启）
+· **macOS 置顶修复**（目标是普通窗口切换时保持置顶，且不抢键盘焦点；待新包实机复测）
+· 新安装默认从公开分发仓检查更新；保留旧版配置的用户可能仍指向旧地址。
 
 ### `acceptance` 渠道 —— 0.3.0 实机验收版（Pre-release）
 
@@ -33,13 +33,8 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 
 ### ⚠️ 安装前必读
 
-- **Windows 包未做代码签名**：首次运行会弹出「Windows 已保护你的电脑」，
-  点「更多信息」→「仍要运行」。
-- **macOS 包未做公证（notarization）**：首次打开需右键点 DMG →「打开」→「打开」，
-  或到「系统设置 → 隐私与安全性」点「仍要打开」。
-- **macOS 包仅支持 Apple Silicon（M 系列）**，Intel Mac 无法运行。
-- **遇到系统安全拦截时不要绕过防护**，把原始提示记录下来反馈即可。
-  验收的目的就是收集这些真实提示。
+- **Windows 包未签名，macOS 包未公证**。如果系统拦截，请停止安装，截图反馈原始提示，不要绕过或关闭防护。
+- **macOS 包仅支持 Apple Silicon（M 系列）**，不支持 Intel Mac。
 
 ---
 
@@ -51,19 +46,19 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 
 | 用户系统 | 该下哪个 |
 |---|---|
-| Windows | `SnowMate-Setup-x64.exe`（x64；ARM64 机器走 x64 兼容运行） |
+| Windows | `SnowMate-Setup-x64.exe`（x64；ARM64 未验收） |
 | macOS（Apple Silicon / M 系列） | `SnowMate-0.3.0.dmg` |
 | macOS（Intel） | **不支持**，如实告知用户，不要给错包 |
 
 不确定架构时先查：Windows 用 `systeminfo` 或 PowerShell 的
 `$env:PROCESSOR_ARCHITECTURE`；macOS 用 `uname -m`（`arm64` = M 系列）。
 
-### 2. 告诉用户这是验收版，并等用户确认
+### 2. 说明版本和限制，并等用户确认
 
 **不要直接开始下载安装。**先说明：
 
-- 这是 **0.3.0 验收版（Pre-release）**，不是正式发行版
-- 该包**未签名 / 未公证**，系统会拦一下，需要用户手动放行
+- 当前默认下载是 **0.3.0 正式渠道版本**；上一轮验收版单独保留
+- Windows 未签名，macOS 未公证。遇到系统拦截就停止，不要绕过防护
 - 确认用户接受后再继续
 
 ### 3. 下载并校验
@@ -110,4 +105,4 @@ shasum -a 256 SnowMate-0.3.0.dmg
 ## 许可与归属
 
 雪伴 SnowMate，内部项目。产品与素材版权归所属公司所有。
-本仓库仅供内部验收使用。
+变更记录见 [CHANGELOG.md](CHANGELOG.md)。

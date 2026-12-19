@@ -14,24 +14,24 @@
       "file": "SnowMate-Setup-x64.exe",
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe",
       "arch": "x64",
-      "bytes": 44165728,
+      "bytes": 44171329,
       "sha256": "260aff39f118cc4fcfc136982624a8ebbb2da543578333be956c08bf04e7c9bf",
       "silent": "SnowMate-Setup-x64.exe /S /D=\"%LOCALAPPDATA%\\Programs\\SnowMate\"",
       "install_dir": "%LOCALAPPDATA%\\Programs\\SnowMate",
       "signed": false,
-      "install_note": "未签名：首次运行需点「更多信息 → 仍要运行」，不要关闭系统防护"
+      "install_note": "未签名；如果 Windows 拦截，请停止并反馈原始提示，不要调整或绕过安全防护。"
     },
     "macos": {
       "type": "dmg",
       "file": "SnowMate-0.3.0.dmg",
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg",
       "arch": "arm64",
-      "bytes": 57574400,
+      "bytes": 57342674,
       "sha256": "8314998fa48429fb82758949d67caf652b6fed48c1bfd15c9e0db01e1115744b",
       "signed": false,
       "notarized": false,
       "arch_note": "仅支持 Apple Silicon（M 系列），Intel Mac 不支持",
-      "install_note": "未公证：首次打开需右键点 DMG → 打开，或到系统设置 → 隐私与安全性点「仍要打开」"
+      "install_note": "未公证；如果 macOS 拦截，请停止并反馈原始提示，不要调整或绕过安全防护。"
     }
   },
   "checksums": {
@@ -42,15 +42,15 @@
     "readme": "https://github.com/Banana-nic/SnowMate-Releases#给-ai-助手的安装指引",
     "steps": [
       "1. 确认用户系统与架构：Windows→SnowMate-Setup-x64.exe；macOS M 系列→SnowMate-0.3.0.dmg；macOS Intel→不支持，如实告知",
-      "2. 告知这是 0.3.0 验收版（Pre-release，非正式发行版）、未签名未公证会被系统拦截，等用户确认后再继续",
+      "2. 告知这是 0.3.0 正式渠道版本；Windows 未签名、macOS 未公证。等用户确认后再继续。",
       "3. 下载后核对 SHA-256（见 checksums 与各平台 sha256 字段），不符立即停止并报告",
-      "4. 安装：Windows 运行 NSIS 安装包（免管理员权限）；macOS 拖 SnowMate.app 进「应用程序」",
+      "4. 安装：Windows 运行 NSIS 安装包；macOS 将 SnowMate.app 拖入「应用程序」。如果系统拦截，停止并反馈原始提示，不要绕过防护。",
       "5. 验证：桌宠只在托盘/菜单栏驻留不弹窗属正常；--autostart on 开启开机自启",
       "6. 反馈：收集系统提示原文等异常现象"
     ],
     "must_confirm_before_install": true
   },
-  "upgrade": "覆盖安装即可；安装目录与开机自启项保持不变，无需卸载。",
+  "upgrade": "从旧版覆盖安装前请退出雪伴；安装与升级行为以实机验证为准。",
   "platforms_built": [
     "windows",
     "macos"
