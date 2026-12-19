@@ -1,5 +1,54 @@
 {
-  "schema_version": 1,
-  "product": "SnowMate",
-  "downloads": []
+  "app": "雪伴 SnowMate",
+  "version": "0.3.0",
+  "tag": "v0.3.0-acceptance.1",
+  "channel": "acceptance",
+  "prerelease": true,
+  "stable": false,
+  "note": "实机验收版（Pre-release），非正式发行版。仅供内部同事在真实机器上验证安装与运行效果。",
+  "built_at": "2026-12-19T01:02:00Z",
+  "release_url": "https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.0-acceptance.1",
+  "install": {
+    "windows": {
+      "type": "nsis_installer",
+      "file": "SnowMate-Setup-x64.exe",
+      "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-Setup-x64.exe",
+      "arch": "x64",
+      "bytes": 44165728,
+      "sha256": "25e2f6a420f01e0d09ac51e20ae9a75ed3827aaaa16d5b57dfeee08b87b76706",
+      "silent": "SnowMate-Setup-x64.exe /S /D=\"%LOCALAPPDATA%\\Programs\\SnowMate\"",
+      "install_dir": "%LOCALAPPDATA%\\Programs\\SnowMate",
+      "signed": false,
+      "install_note": "未签名：首次运行需点「更多信息 → 仍要运行」，不要关闭系统防护"
+    },
+    "macos": {
+      "type": "dmg",
+      "file": "SnowMate-0.3.0.dmg",
+      "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-0.3.0.dmg",
+      "arch": "arm64",
+      "bytes": 55884813,
+      "sha256": "d083772344628295fad6428852f8b80890260b2f5f49ad43617e4e11ea234c07",
+      "signed": false,
+      "notarized": false,
+      "arch_note": "仅支持 Apple Silicon（M 系列），Intel Mac 不支持",
+      "install_note": "未公证：首次打开需右键点 DMG → 打开，或到系统设置 → 隐私与安全性点「仍要打开」"
+    }
+  },
+  "checksums": {
+    "file": "SHA256SUMS.txt",
+    "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SHA256SUMS.txt"
+  },
+  "agent_install_guide": {
+    "readme": "https://github.com/Banana-nic/SnowMate-Releases#给-ai-助手的安装指引",
+    "steps": [
+      "1. 确认用户系统与架构：Windows→SnowMate-Setup-x64.exe；macOS M 系列→SnowMate-0.3.0.dmg；macOS Intel→不支持，如实告知",
+      "2. 告知这是 0.3.0 验收版（Pre-release，非正式发行版）、未签名未公证会被系统拦截，等用户确认后再继续",
+      "3. 下载后核对 SHA-256（见 checksums 与各平台 sha256 字段），不符立即停止并报告",
+      "4. 安装：Windows 运行 NSIS 安装包（免管理员权限）；macOS 拖 SnowMate.app 进「应用程序」",
+      "5. 验证：桌宠只在托盘/菜单栏驻留不弹窗属正常；--autostart on 开启开机自启",
+      "6. 反馈：收集系统提示原文等异常现象"
+    ],
+    "must_confirm_before_install": true
+  },
+  "upgrade": "覆盖安装即可；安装目录与开机自启项保持不变，无需卸载。"
 }
