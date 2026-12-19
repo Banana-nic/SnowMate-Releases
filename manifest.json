@@ -14,8 +14,8 @@
       "file": "SnowMate-Setup-x64.exe",
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe",
       "arch": "x64",
-      "bytes": 44171329,
-      "sha256": "260aff39f118cc4fcfc136982624a8ebbb2da543578333be956c08bf04e7c9bf",
+      "bytes": 44180222,
+      "sha256": "25e2f6a420f01e0d09ac51e20ae9a75ed3827aaaa16d5b57dfeee08b87b76706",
       "silent": "SnowMate-Setup-x64.exe /S /D=\"%LOCALAPPDATA%\\Programs\\SnowMate\"",
       "install_dir": "%LOCALAPPDATA%\\Programs\\SnowMate",
       "signed": false,
@@ -26,8 +26,8 @@
       "file": "SnowMate-0.3.0.dmg",
       "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg",
       "arch": "arm64",
-      "bytes": 57342674,
-      "sha256": "8314998fa48429fb82758949d67caf652b6fed48c1bfd15c9e0db01e1115744b",
+      "bytes": 57345254,
+      "sha256": "d0b9b28b35e76b4c6d72b73669fa5d18e296dfbe4c2edfcce0cc71ce0af186bb",
       "signed": false,
       "notarized": false,
       "arch_note": "仅支持 Apple Silicon（M 系列），Intel Mac 不支持",
@@ -37,7 +37,8 @@
         "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg",
         "sha256": "ae82d1d6bcecbd3930872c0e0ff09e5791a58a93f237d39fdb6d3e9177320b35",
         "arch": "universal2",
-        "note": "Intel Mac 与 Apple Silicon 通用；Intel 用户请下载这个"
+        "note": "Intel Mac 与 Apple Silicon 通用；Intel 用户请下载这个",
+        "bytes": 100177694
       }
     }
   },
