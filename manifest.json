@@ -31,7 +31,14 @@
       "signed": false,
       "notarized": false,
       "arch_note": "仅支持 Apple Silicon（M 系列），Intel Mac 不支持",
-      "install_note": "未公证；如果 macOS 拦截，请停止并反馈原始提示，不要调整或绕过安全防护。"
+      "install_note": "未公证；如果 macOS 拦截，请停止并反馈原始提示，不要调整或绕过安全防护。",
+      "universal2": {
+        "file": "SnowMate-0.3.0-universal2.dmg",
+        "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg",
+        "sha256": "ae82d1d6bcecbd3930872c0e0ff09e5791a58a93f237d39fdb6d3e9177320b35",
+        "arch": "universal2",
+        "note": "Intel Mac 与 Apple Silicon 通用；Intel 用户请下载这个"
+      }
     }
   },
   "checksums": {

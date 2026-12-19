@@ -15,8 +15,9 @@
 
 | 平台 | 架构 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|---|
-| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MiB | `260aff39f118cc4fcfc136982624a8ebbb2da543578333be956c08bf04e7c9bf` |
-| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MiB | `8314998fa48429fb82758949d67caf652b6fed48c1bfd15c9e0db01e1115744b` |
+| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MiB | `25e2f6a420f01e0d09ac51e20ae9a75ed3827aaaa16d5b57dfeee08b87b76706` |
+| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MiB | `d0b9b28b35e76b4c6d72b73669fa5d18e296dfbe4c2edfcce0cc71ce0af186bb` |
+| macOS | Intel 与 M 系列通用 | [`SnowMate-0.3.0-universal2.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg) | 95.5 MiB | `ae82d1d6bcecbd3930872c0e0ff09e5791a58a93f237d39fdb6d3e9177320b35` |
 
 校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SHA256SUMS.txt)
 
@@ -34,7 +35,7 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 ### ⚠️ 安装前必读
 
 - **Windows 包未签名，macOS 包未公证**。如果系统拦截，请停止安装，截图反馈原始提示，不要绕过或关闭防护。
-- **macOS 包仅支持 Apple Silicon（M 系列）**，不支持 Intel Mac。
+- **macOS 有两个包**：M 系列用原生包（体积小、运行快）；**Intel Mac 用 universal2 通用包**。
 
 ---
 
@@ -46,12 +47,10 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 
 | 用户系统 | 该下哪个 |
 |---|---|
-| Windows | `SnowMate-Setup-x64.exe`（x64；ARM64 未验收） |
-| macOS（Apple Silicon / M 系列） | `SnowMate-0.3.0.dmg` |
-| macOS（Intel） | **不支持**，如实告知用户，不要给错包 |
+| macOS（Intel） | `SnowMate-0.3.0-universal2.dmg`（通用包） |
 
 不确定架构时先查：Windows 用 `systeminfo` 或 PowerShell 的
-`$env:PROCESSOR_ARCHITECTURE`；macOS 用 `uname -m`（`arm64` = M 系列）。
+`$env:PROCESSOR_ARCHITECTURE`；macOS 用 `uname -m`（`arm64` = M 系列，`x86_64` = Intel，选通用包）。
 
 ### 2. 说明版本和限制，并等用户确认
 
