@@ -9,21 +9,27 @@
 
 ## 当前可下载版本
 
-### `acceptance` 渠道 —— 0.3.0 实机验收版（Pre-release）
+### `stable` 渠道 —— 0.3.0 正式版
 
-> **这是验收版，不是正式发行版。**用于同事在真实机器上验证安装、开机自启与运行效果。
-> 正式版（`stable` 渠道）尚未发布。
->
-> **本版含 macOS 置顶修复**：切到其他普通窗口时雪王不再被盖住，点击或拖动雪王不会抢走键盘焦点。
+> **正式发行版。**雪伴的第一个正式发布，Windows 与 macOS 双平台，完全离线运行。
 
 | 平台 | 架构 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|---|
-| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-Setup-x64.exe) | 42.1 MB | `a37573627eb1e752c5d376867a98bf6e10fb8e318b4e7756a75baa2680986056` |
-| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SnowMate-0.3.0.dmg) | 55.0 MB | `b134e6766905ead1b986d2255cb35006c1a28922088b780f55610cf0fca93257` |
+| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MB | `0eb579da08a6543fc4544405c60ed357a82bbc7a95cc1473a67b06a6914044f4` |
+| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MB | `8b18e0583cc8ffc53543ea51f30aced4efaca523082312e0c423060f9c1d4617` |
 
-校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0-acceptance.1/SHA256SUMS.txt)
+校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SHA256SUMS.txt)
 
-Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.0-acceptance.1>
+Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.0>
+
+**本版要点**：雪王形象桌宠（驻留托盘 / 菜单栏，不抢焦点）· 被动监听本机 AI agent 状态
+（不装 hook、不改任何 agent 配置）· 本地离线 token 用量统计 · 番茄钟 / 喝水久坐提醒 / 待办
+· **macOS 置顶修复**（切到其他普通窗口时雪王不再被盖住，点击或拖动不会抢走键盘焦点）
+· 版本更新推送（发现新版弹气泡提醒，点一下程序自动下载、校验、安装、重启）
+
+### `acceptance` 渠道 —— 0.3.0 实机验收版（Pre-release）
+
+> 上一轮验收用的版本，**已被上面的正式版取代**，保留供对照。
 
 ### ⚠️ 安装前必读
 
@@ -95,11 +101,11 @@ shasum -a 256 SnowMate-0.3.0.dmg
 
 | 渠道 | 含义 | 面向 |
 |---|---|---|
+| `stable` | 正式发行版 | 正式分发（**当前**） |
 | `acceptance` | 实机验收版，Pre-release | 内部同事试用、收集反馈 |
-| `stable` | 正式发行版 | 正式分发（**尚未发布**） |
 
-当前**只有 acceptance 渠道**。`manifest.json` 里的 `"channel": "acceptance"`
-标注了这一点——**不要把它当成 stable 用**。
+当前正式渠道是 **stable**（0.3.0）。`manifest.json` 里的 `"channel"` 字段
+标注了这一点——客户端与 AI 助手可据此判断拿到的是正式版还是验收版。
 
 ## 许可与归属
 
