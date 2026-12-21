@@ -1,13 +1,9 @@
 {
   "app": "雪伴 SnowMate",
-  "version": "0.3.0",
-  "tag": "v0.3.0",
-  "channel": "stable",
-  "prerelease": false,
-  "stable": true,
-  "built_at": "2026-12-19T07:50:00Z",
-  "notes": "正式版。桌宠主线首个正式发行版（Windows / macOS 双平台）。",
-  "release_url": "https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.0",
+  "version": "0.3.1",
+  "tag": "v0.3.1",
+  "built_at": "2026-12-21T09:06:39+00:00",
+  "notes": "- **更新提示不再\"看过一次就没了\"**：以前看过更新提示后退出程序，重开时托盘里可能找不到升级入口了。现在只要新版本还在，检查后托盘里始终能找回它；同一个版本也只提醒一次，不会反复打扰。\n- **手动检查更新不再自己弹浏览器**：点「检查更新…」只告诉你当前结果并留下升级入口，不会擅自打开网页。\n- **下载完成后交给你确认安装**：程序会先校验安装包，再让你按系统正常流程安装，不再静默替换旧程序或自动重启；取消或失败都不会动到现有版本和数据。下载完成也不会被误报成\"升级成功\"。\n- **更新地址迁移到公开分发仓**：仍指向旧私有地址的已安装版本，升级这一版后会自动切到公开地址，之后就能正常收到更新提示。\n- **Intel Mac 现在可以装了**：本次同时提供 Apple Silicon 原生包和 Intel / M 系列通用包（universal2），Intel 用户请下通用包。\n- **占用更省**：动画帧缓存有上限，超出后回收闲置帧，正在播放的动画不受影响。\n- **用量统计更稳**：新增的用量日志改为分块读取，面板收起时不再反复做完整统计，保留今日用量与预算提醒即可。\n> 本次为 0.3.1 正式版。Windows x64 安装包与 macOS（Apple Silicon / universal2）安装包均已校验 SHA-256；\n> Windows 包未做代码签名，macOS 包未做公证，首次运行被系统拦截时不要绕过防护。\n> Windows 覆盖安装已实测：沿用原安装目录，保留存档与用户已设置的开机自启选择。",
   "platforms_built": [
     "windows",
     "macos"
@@ -16,50 +12,75 @@
     "windows": {
       "type": "nsis_installer",
       "file": "SnowMate-Setup-x64.exe",
-      "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe",
-      "arch": "x86_64",
-      "bytes": 44173906,
-      "sha256": "1305b464d002b3103f7976034a930b97e530e66fbacd40d105ac4777281f5e2f",
+      "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-Setup-x64.exe",
       "silent": "SnowMate-Setup-x64.exe /S /D=\"%LOCALAPPDATA%\\Programs\\SnowMate\"",
+      "portable_zip": "SnowMate-0.3.1-win64.zip",
       "install_dir": "%LOCALAPPDATA%\\Programs\\SnowMate",
-      "signed": false,
-      "install_note": "未签名：首次运行需点「更多信息 → 仍要运行」，不要关闭系统防护"
+      "sha256": "90d14f088638878699b86be68ea700e9552fe36c6efd647eb1dfff4094652b04"
     },
     "macos": {
       "type": "dmg",
-      "file": "SnowMate-0.3.0.dmg",
-      "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg",
+      "file": "SnowMate-0.3.1.dmg",
+      "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-0.3.1.dmg",
+      "sha256": "19f98f66571a15a1868842c605464deaaf66b147095958761349fafc3f5a2087",
       "arch": "arm64",
-      "bytes": 57344668,
-      "sha256": "a9c568e7f0b3eba1b8750e3f2aee72c1492a6748f9d3e66e0ee4c9b338681cd3",
-      "signed": false,
-      "notarized": false,
       "universal2": {
-        "file": "SnowMate-0.3.0-universal2.dmg",
-        "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg",
+        "file": "SnowMate-0.3.1-universal2.dmg",
+        "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-0.3.1-universal2.dmg",
         "arch": "universal2",
-        "bytes": 99277628,
-        "sha256": "6f0410fc0193f6755fa89719c67bd6f4fbb2e3f3be75aa2e8673151ecf719c5b",
+        "bytes": 99287464,
+        "sha256": "c0bc2f4b41b9e1890302f6dee589e29f4252ce1f3cc8db96cff18fcacbad65dd",
         "note": "Intel Mac 与 Apple Silicon 通用；Intel 用户请下载这个"
       }
     }
   },
-  "checksums": {
-    "file": "SHA256SUMS.txt",
-    "url": "https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SHA256SUMS.txt"
+  "autostart": {
+    "windows": "SnowMate.exe --autostart on  → HKCU\\...\\Run\\SnowMate",
+    "macos": "SnowMate.app/Contents/MacOS/SnowMate --autostart on  → LaunchAgent"
   },
+  "verify": {
+    "version_cmd": "SnowMate.exe --version",
+    "version_file": "~/.snowmate-pet/version.txt",
+    "autostart_status_file": "~/.snowmate-pet/autostart.status"
+  },
+  "upgrade": "下载新版本安装包覆盖安装即可；安装目录与开机自启项保持不变，无需卸载。",
   "manifest_url": "https://github.com/Banana-nic/SnowMate-Releases/releases/latest/download/manifest.json",
+  "assets": [
+    {
+      "file": "SnowMate-0.3.1-universal2.dmg",
+      "bytes": 99287464,
+      "sha256": "c0bc2f4b41b9e1890302f6dee589e29f4252ce1f3cc8db96cff18fcacbad65dd"
+    },
+    {
+      "file": "SnowMate-0.3.1-win64.zip",
+      "bytes": 62544562,
+      "sha256": "1f9d4c0a8be7d11298d0a22d76c2ae45adfd316fa01b5e784dbeb9a0644fb539"
+    },
+    {
+      "file": "SnowMate-0.3.1.dmg",
+      "bytes": 57351986,
+      "sha256": "19f98f66571a15a1868842c605464deaaf66b147095958761349fafc3f5a2087"
+    },
+    {
+      "file": "SnowMate-Setup-x64.exe",
+      "bytes": 44181824,
+      "sha256": "90d14f088638878699b86be68ea700e9552fe36c6efd647eb1dfff4094652b04"
+    }
+  ],
+  "channel": "stable",
+  "prerelease": false,
+  "stable": true,
+  "release_url": "https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.1",
   "agent_install_guide": {
     "readme": "https://github.com/Banana-nic/SnowMate-Releases#给-ai-助手的安装指引",
     "steps": [
-      "1. 确认系统与架构：Windows→SnowMate-Setup-x64.exe；macOS M 系列→SnowMate-0.3.0.dmg；macOS Intel→SnowMate-0.3.0-universal2.dmg",
-      "2. 告知这是 0.3.0 正式版、未签名未公证会被系统拦截，等用户确认后再继续",
+      "1. 确认系统与架构：Windows→SnowMate-Setup-x64.exe；macOS M 系列→SnowMate-0.3.1.dmg；macOS Intel→SnowMate-0.3.1-universal2.dmg",
+      "2. 告知这是 0.3.1 正式版、未签名未公证会被系统拦截，等用户确认后再继续",
       "3. 下载后核对 SHA-256（见 checksums 与各平台 sha256 字段），不符立即停止并报告",
       "4. 安装：Windows 运行 NSIS 安装包（免管理员权限）；macOS 拖 SnowMate.app 进「应用程序」",
       "5. 验证：桌宠只在托盘/菜单栏驻留不弹窗属正常；--autostart on 开启开机自启",
       "6. 反馈：收集系统提示原文等异常现象"
     ],
     "must_confirm_before_install": true
-  },
-  "upgrade": "覆盖安装即可；安装目录与开机自启项保持不变，无需卸载。"
+  }
 }

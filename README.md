@@ -9,24 +9,28 @@
 
 ## 当前可下载版本
 
-### `stable` 渠道 —— 0.3.0 正式版
+### `stable` 渠道 —— 0.3.1 正式版
 
-> **正式发行版。**雪伴的第一个正式发布，Windows 与 macOS 双平台，完全离线运行。
+> **正式发行版。**更新提示更可靠，Intel Mac 也能装。Windows 与 macOS 双平台，完全离线运行。
 
 | 平台 | 架构 | 文件 | 大小 | SHA-256 |
 |---|---|---|---|---|
-| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-Setup-x64.exe) | 42.1 MiB | `1305b464d002b3103f7976034a930b97e530e66fbacd40d105ac4777281f5e2f` |
-| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.0.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0.dmg) | 54.7 MiB | `a9c568e7f0b3eba1b8750e3f2aee72c1492a6748f9d3e66e0ee4c9b338681cd3` |
-| macOS | Intel 与 M 系列通用 | [`SnowMate-0.3.0-universal2.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SnowMate-0.3.0-universal2.dmg) | 94.7 MiB | `6f0410fc0193f6755fa89719c67bd6f4fbb2e3f3be75aa2e8673151ecf719c5b` |
+| Windows | x64 | [`SnowMate-Setup-x64.exe`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-Setup-x64.exe) | 42.1 MiB | `90d14f088638878699b86be68ea700e9552fe36c6efd647eb1dfff4094652b04` |
+| macOS | Apple Silicon（M 系列） | [`SnowMate-0.3.1.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-0.3.1.dmg) | 54.7 MiB | `19f98f66571a15a1868842c605464deaaf66b147095958761349fafc3f5a2087` |
+| macOS | Intel 与 M 系列通用 | [`SnowMate-0.3.1-universal2.dmg`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-0.3.1-universal2.dmg) | 94.7 MiB | `c0bc2f4b41b9e1890302f6dee589e29f4252ce1f3cc8db96cff18fcacbad65dd` |
 
-校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.0/SHA256SUMS.txt)
+免安装便携版：[`SnowMate-0.3.1-win64.zip`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-0.3.1-win64.zip)
 
-Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.0>
+校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SHA256SUMS.txt)
 
-**本版要点**：雪王形象桌宠（驻留托盘 / 菜单栏，不抢焦点）· 被动监听本机 AI agent 状态
-（不装 hook、不改任何 agent 配置）· 本地离线 token 用量统计 · 番茄钟 / 喝水久坐提醒 / 待办
-· **macOS 置顶修复**（目标是普通窗口切换时保持置顶，且不抢键盘焦点；待新包实机复测）
-· 新安装默认从公开分发仓检查更新；保留旧版配置的用户可能仍指向旧地址。
+Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.1>
+
+**本版要点**：更新提示不再「看过一次就没了」（重开后托盘仍能找到升级入口，同版本只提醒一次）
+· 手动检查更新不再自动打开浏览器 · 下载完成后交给你确认安装，不再静默替换旧程序
+· 更新地址迁移到公开分发仓 · **Intel Mac 通用包（universal2）** · 动画帧缓存有上限，占用更省
+· 新增用量日志改为分块读取。
+
+**升级**：0.3.0 可直接覆盖安装 0.3.1，不需要先卸载——安装目录与开机自启项不变，存档与配置保留。
 
 ### `acceptance` 渠道 —— 0.3.0 实机验收版（Pre-release）
 
@@ -55,7 +59,7 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 
 **不要直接开始下载安装。**先说明：
 
-- 当前默认下载是 **0.3.0 正式渠道版本**；上一轮验收版单独保留
+- 当前默认下载是 **0.3.1 正式渠道版本**；上一轮验收版单独保留
 - Windows 未签名，macOS 未公证。遇到系统拦截就停止，不要绕过防护
 - 确认用户接受后再继续
 
@@ -64,7 +68,8 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 ```bash
 # 按上面的直链下载对应平台的包，然后核对哈希
 shasum -a 256 SnowMate-Setup-x64.exe    # Windows 可用 certutil -hashfile
-shasum -a 256 SnowMate-0.3.0.dmg
+shasum -a 256 SnowMate-0.3.1.dmg         # macOS M 系列
+shasum -a 256 SnowMate-0.3.1-universal2.dmg   # macOS Intel
 ```
 
 哈希对不上就**停止**，如实报告，不要继续安装。
@@ -97,7 +102,7 @@ shasum -a 256 SnowMate-0.3.0.dmg
 | `stable` | 正式发行版 | 正式分发（**当前**） |
 | `acceptance` | 实机验收版，Pre-release | 内部同事试用、收集反馈 |
 
-当前正式渠道是 **stable**（0.3.0）。`manifest.json` 里的 `"channel"` 字段
+当前正式渠道是 **stable**（0.3.1）。`manifest.json` 里的 `"channel"` 字段
 标注了这一点——客户端与 AI 助手可据此判断拿到的是正式版还是验收版。
 
 ## 许可与归属
