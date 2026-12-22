@@ -21,6 +21,8 @@
 
 免安装便携版：[`SnowMate-0.3.1-win64.zip`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SnowMate-0.3.1-win64.zip)
 
+> **校验提示（2026-12-22）：** 当前公开安装包的 GitHub 资产摘要与本页表格、仓库主分支 `manifest.json` 一致。Release 正文仍可能显示上一次构建的旧摘要。安装前请重新计算本地安装包的 SHA-256，并核对当前清单与校验文件；若任何当前来源不一致，请停止安装、反馈差异。不要以旧截图或旧下载缓存作为验收依据。
+
 校验值汇总：[`SHA256SUMS.txt`](https://github.com/Banana-nic/SnowMate-Releases/releases/download/v0.3.1/SHA256SUMS.txt)
 
 Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v0.3.1>
@@ -30,7 +32,7 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 · 更新地址迁移到公开分发仓 · **Intel Mac 通用包（universal2）** · 动画帧缓存有上限，占用更省
 · 新增用量日志改为分块读取。
 
-**升级**：0.3.0 可直接覆盖安装 0.3.1，不需要先卸载——安装目录与开机自启项不变，存档与配置保留。
+**升级**：从 0.3.0 升级时，先正常退出旧版，保留原配置与存档，再选择匹配的官方安装包手动覆盖安装，不要先卸载，也不要使用旧版的一键安装。安装后检查版本、存档及自启选择；0.3.1 的新更新流程仅在安装了新版客户端之后生效。
 
 ### `acceptance` 渠道 —— 0.3.0 实机验收版（Pre-release）
 
@@ -51,6 +53,11 @@ Release 页面：<https://github.com/Banana-nic/SnowMate-Releases/releases/tag/v
 
 | 用户系统 | 该下哪个 |
 |---|---|
+| Windows x64 | `SnowMate-Setup-x64.exe` |
+| macOS Apple Silicon | `SnowMate-0.3.1.dmg` |
+| macOS Intel | `SnowMate-0.3.1-universal2.dmg` |
+
+未匹配的系统或架构请停止，不要强装。通用包存在不等于 Intel 实机验收已完成。
 
 不确定架构时先查：Windows 用 `systeminfo` 或 PowerShell 的
 `$env:PROCESSOR_ARCHITECTURE`；macOS 用 `uname -m`（`arm64` = M 系列，`x86_64` = Intel，选通用包）。
